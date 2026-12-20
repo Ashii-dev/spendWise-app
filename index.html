@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendWise — Personal Finance &amp; Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="expense.js" defer></script>
+  <script src="income.js" defer></script>
+  <script src="dashboard-ui.js" defer></script>
+  <script src="reports-integration.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Friend's Layout) -->
+    <aside class="sidebar">
+      <div>
+        <a href="#hero" class="brand-lockup">
+          <img
+            src="spendwise-logo-maroon-gold.png"
+            alt="SpendWise Logo — Track, Manage, Save"
+            class="brand-logo-img"
+          />
+          <div class="brand-text">
+            <span class="brand-name">Spend<span>wise</span></span>
+            <span class="brand-tag">Private Ledger</span>
+          </div>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#overview" class="nav-link">Overview</a>
+          <a href="#categories" class="nav-link">Categories</a>
+          <a href="#expenses-section" class="nav-link">Expenses</a>
+          <a href="#income-budget-section" class="nav-link">Income &amp; Budget</a>
+          <a href="#reports-section" class="nav-link">Reports &amp; Analytics</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="label">Monthly Allowance</div>
+        <div class="value" id="sidebarAllowanceVal">Rs. 180,000</div>
+        <div class="sub" id="sidebarSpentSub">Rs. 0 spent (0%)</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="topbar" id="top-overview">
+        <div class="topbar-left" style="display: flex; align-items: center; gap: 12px;">
+          <img src="spendwise-logo-maroon-gold.png" alt="Spend Wise Logo" width="48" height="48" class="brand-logo-img" />
+          <div>
+            <h1 class="topbar-title">SpendWise</h1>
+            <div class="topbar-sub">Personal Expense Tracker &amp; Smart Financial Dashboard</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="#expenses-section" class="btn-card">Add Expense</a>
+          <a href="#income-budget-section" class="btn-gold">Income &amp; Budget</a>
+        </div>
+      </header>
+
+      <!-- Hero Section (Friend's Layout) -->
+      <section id="hero" class="hero-rose">
+        <div class="hero-copy">
+          <span class="hero-badge">Editorial Finance Suite</span>
+          <h2>Master your <span>wealth</span> with quiet clarity.</h2>
+          <p>
+            Track balances, review category spending, inspect recent entries, and monitor
+            your monthly budget in one unified workspace.
+          </p>
+          <div class="hero-actions">
+            <a href="#overview" class="btn-gold">Explore Overview</a>
+            <a href="#reports-section" class="btn-card">Monthly Report</a>
+          </div>
+        </div>
+
+        <!-- Floating Glassmorphism Phone -->
+        <div class="sw-hero-phone-slot">
+          <button type="button" class="sw-glass-toggle" id="swGlassToggle" aria-expanded="true">
+            Hide Glass Phone
+          </button>
+
+          <div class="sw-glass-phone sw-hero-float-phone" id="swGlassPhone" aria-label="Spendwise Glassmorphism Mobile Preview">
+            <div class="sw-glass-shell sw-hero-phone-shell">
+              <div class="sw-glass-speaker"></div>
+              <div class="sw-glass-screen sw-hero-phone-screen">
+                <div class="sw-glass-top">
+                  <span class="sw-glass-brand">Spend<span>wise</span></span>
+                  <span class="sw-glass-pill">PKR</span>
+                </div>
+
+                <div class="sw-glass-card sw-hero-phone-card">
+                  <div class="sw-glass-label">Available Balance</div>
+                  <div class="sw-glass-balance" id="phoneBalanceVal">Rs. 0</div>
+                  <div class="sw-glass-sub" id="phoneBudgetVal">Monthly Budget: Rs. 0</div>
+                </div>
+
+                <div class="sw-glass-list" id="phoneTxList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01. KPI Strip (Your Live Synced Cards) -->
+      <section id="overview" class="section-block">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 • Dashboard Overview</div>
+            <h2 class="section-title">Financial Summary</h2>
+          </div>
+          <p class="section-desc">Core account figures synced live</p>
+        </div>
+
+        <div class="kpi-strip" aria-label="Financial Overview">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Income</span>
+              <span class="kpi-dot kpi-dot-income"></span>
+            </div>
+            <div class="kpi-value">Rs. <span id="kpi-income-val">0</span></div>
+            <div class="kpi-sub">All recorded income sources</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Expenses</span>
+              <span class="kpi-dot kpi-dot-expense"></span>
+            </div>
+            <div class="kpi-value"><span id="kpi-expense-val">Rs. 0</span></div>
+            <div class="kpi-sub">Cumulative recorded spending</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Remaining Balance</span>
+              <span class="kpi-dot kpi-dot-balance"></span>
+            </div>
+            <div class="kpi-value">Rs. <span id="kpi-balance-val">0</span></div>
+            <div class="kpi-sub">Income minus total expenses</div>
+          </article>
+
+          <article class="kpi-card kpi-card-highlight">
+            <div class="kpi-top">
+              <span class="kpi-label">Budget Remaining</span>
+              <span class="kpi-dot kpi-dot-budget"></span>
+            </div>
+            <div class="kpi-value">Rs. <span id="kpi-budget-rem-val">0</span></div>
+            <div class="budget-progress-track" aria-hidden="true">
+              <div id="budget-progress-fill" class="budget-progress-fill"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02. Analytics Charts Row -->
+      <section class="analytics-grid" id="analytics-section" aria-label="Spending Analytics">
+        <article class="card chart-card">
+          <div class="card-heading-row">
+            <h2 class="card-title">• Monthly Income vs Expenses</h2>
+            <span class="pill-tag">Live Overview</span>
+          </div>
+          <div class="ornament-divider" aria-hidden="true">
+            <span>✦</span><span>❦</span><span>✦</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="incomeExpenseChart"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-heading-row">
+            <h2 class="card-title">• Spending Distribution</h2>
+            <span class="pill-tag">By Category</span>
+          </div>
+          <div class="ornament-divider" aria-hidden="true">
+            <span>✦</span><span>❦</span><span>✦</span>
+          </div>
+          <div class="chart-box chart-box-donut">
+            <canvas id="categoryDonutChart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- 03. Expense Category Cards (Friend's Grid Container) -->
+      <section id="categories" class="section-block">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 • Spending Breakdown</div>
+            <h2 class="section-title">Expenses by Category</h2>
+          </div>
+          <p class="section-desc">Share of monthly budget by category</p>
+        </div>
+        <div class="expenses-grid" id="categoriesGrid"></div>
+      </section>
+
+      <!-- 04. Expenses Section (Your Two-Column Layout) -->
+      <main class="main-grid" id="expenses-section">
+        <div class="left-column">
+          <section class="card form-card" aria-label="Add New Expense">
+            <div class="card-heading-row">
+              <h2 class="card-title">• Add New Expense</h2>
+              <span class="gear-icon" title="Expense Settings">⚙️</span>
+            </div>
+
+            <div class="ornament-divider" aria-hidden="true">
+              <span>✦</span><span>❦</span><span>✦</span>
+            </div>
+
+            <form id="expense-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="expense-name">Expense Name</label>
+                  <input type="text" id="expense-name" placeholder="Grocery shopping" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="expense-amount">Amount (Rs.)</label>
+                  <input type="number" id="expense-amount" placeholder="1200" min="1" step="any" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="expense-category">Category 🛍️</label>
+                  <select id="expense-category" required>
+                    <option value="Food" selected>Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="expense-date">Date 📅</label>
+                  <input type="date" id="expense-date" required />
+                </div>
+              </div>
+
+              <button type="submit" id="submit-btn" class="add-btn">
+                <span class="plus-circle">⊕</span>
+                <span id="submit-text">Add Expense</span>
+              </button>
+            </form>
+          </section>
+
+          <section class="total-card" aria-label="Total Expenses">
+            <div class="total-top-row">
+              <h2 class="total-title">• Total Expenses</h2>
+              <span class="calc-icon" aria-hidden="true">🧮</span>
+            </div>
+
+            <div class="total-divider" aria-hidden="true">
+              <span>✦</span><span>❦</span><span>✦</span>
+            </div>
+
+            <div id="total-amount" class="total-amount">Rs. 0</div>
+          </section>
+        </div>
+
+        <section class="card list-card" aria-label="My Expenses">
+          <div class="card-heading-row">
+            <h2 class="card-title">• My Expenses</h2>
+            <span class="pill-tag">Transactions</span>
+          </div>
+
+          <div class="ornament-divider" aria-hidden="true">
+            <span>✦</span><span>❦</span><span>✦</span>
+          </div>
+
+          <div class="filter-toolbar">
+            <input
+              type="search"
+              id="expense-search"
+              class="search-input"
+              placeholder="Search expense name..."
+              aria-label="Search expenses"
+            />
+            <select id="expense-filter-category" class="filter-select" aria-label="Filter by category">
+              <option value="ALL">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <ul id="expense-list" class="expense-list"></ul>
+        </section>
+      </main>
+
+      <!-- 05. Income & Budget (Your Section) -->
+      <section class="card income-budget-section" id="income-budget-section" aria-label="Income and Budget">
+        <h2 class="card-title">• Income Management</h2>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span>✦</span><span>❦</span><span>✦</span>
+        </div>
+
+        <form id="income-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="income-name">Income Name</label>
+              <input type="text" id="income-name" placeholder="Enter income name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="income-amount">Amount (Rs.)</label>
+              <input type="number" id="income-amount" placeholder="Enter amount" min="1" step="any" required />
+            </div>
+
+            <div class="form-group">
+              <label for="income-category">Category</label>
+              <select id="income-category" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Salary">Salary</option>
+                <option value="Business">Business</option>
+                <option value="Pocket Money">Pocket Money</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="income-date">Date</label>
+              <input type="date" id="income-date" required />
+            </div>
+          </div>
+
+          <button type="submit" class="add-btn">
+            <span class="plus-circle">⊕</span>
+            <span>Add Income</span>
+          </button>
+        </form>
+
+        <h3>My Income List</h3>
+        <ul id="income-list" class="income-list"></ul>
+
+        <hr />
+
+        <h2 class="card-title">• Monthly Budget</h2>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span>✦</span><span>❦</span><span>✦</span>
+        </div>
+
+        <div class="budget-controls-row">
+          <div class="form-group">
+            <label for="monthly-budget">Set Monthly Budget (Rs.)</label>
+            <input type="number" id="monthly-budget" placeholder="Enter monthly budget" min="1" step="any" />
+          </div>
+
+          <button type="button" id="save-budget">Save Budget</button>
+        </div>
+
+        <div class="budget-summary">
+          <p>Total Income: Rs. <span id="total-income">0</span></p>
+          <p>Total Expenses: Rs. <span id="income-expenses">0</span></p>
+          <p>Remaining Balance: Rs. <span id="remaining-balance">0</span></p>
+          <p>Monthly Budget: Rs. <span id="budget-display">0</span></p>
+          <p>Budget Remaining: Rs. <span id="budget-remaining">0</span></p>
+        </div>
+      </section>
+
+      <!-- 06. Monthly Summary & Reports (Your Section) -->
+      <section class="card reports-section" id="reports-section" aria-label="Monthly Summary and Reports">
+        <div class="card-heading-row">
+          <h2 class="card-title">• Monthly Summary &amp; Reports</h2>
+          <span class="pill-tag">Integration</span>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span>✦</span><span>❦</span><span>✦</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <input
+            type="month"
+            id="report-month-filter"
+            class="filter-select"
+            aria-label="Filter report by month"
+          />
+          <button type="button" id="export-report-btn" class="add-btn">
+            <span>Download Report</span>
+          </button>
+        </div>
+
+        <div id="monthly-report-summary" class="report-summary-box"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
